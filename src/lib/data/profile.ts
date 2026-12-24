@@ -123,8 +123,8 @@ export const projects: readonly ProjectItem[] = [
 		title: 'Local Data Studio',
 		shortTagline: 'In-browser CSV, Excel, and SQLite workbench with SQL playground & charts',
 		category: 'tool',
-		badge: 'DATA TOOL',
-		accent: 'amber',
+		badge: 'WASM',
+		accent: 'violet',
 		description:
 			'Privacy-first, in-browser CSV, Excel, and SQLite workbench featuring one-click data cleaning, an SQL playground, virtual table rendering, and instant charts.',
 		highlights: [
@@ -139,7 +139,7 @@ export const projects: readonly ProjectItem[] = [
 	},
 	{
 		id: 'webp-image-converter',
-		title: 'WebP Image Converter WASM',
+		title: 'WebP Image Converter',
 		shortTagline: 'Batch convert and resize images to WebP locally with WebAssembly',
 		category: 'tool',
 		badge: 'WASM',
