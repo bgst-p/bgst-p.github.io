@@ -35,8 +35,8 @@ export const profile = {
 		'Building fast, client-side web apps that process files directly in your browser with zero server uploads.',
 	availability: 'Open to collaborate & freelance',
 	location: 'Indonesia',
-	email: 'bagassatriap3@gmail.com', // TODO: replace with your real email address
-	siteUrl: 'https://your-profile-domain.netlify.app', // TODO: replace after Netlify deploy
+	email: 'bagassatriap3@gmail.com',
+	siteUrl: 'https://bgst-p.github.io/',
 };
 
 export const socialLinks: readonly SocialLink[] = [
