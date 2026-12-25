@@ -1,13 +1,13 @@
 /**
- * Single source of truth for profile metadata, social links, and featured projects.
+ * Single source of truth for profile metadata, social links, and web tool projects.
  */
 
-export type ProjectCategory = 'tool' | 'client';
-export type ProjectAccent = 'indigo' | 'emerald' | 'sky' | 'amber' | 'violet' | 'slate';
+export type ProjectCategory = 'tool';
 
 export interface SocialLink {
-	id: 'github' | 'linkedin' | 'email';
+	id: 'github' | 'linkedin' | 'instagram' | 'email';
 	label: string;
+	subtitle: string;
 	href: string;
 	external: boolean;
 }
@@ -18,7 +18,6 @@ export interface ProjectItem {
 	shortTagline: string;
 	category: ProjectCategory;
 	badge: string;
-	accent: ProjectAccent;
 	description: string;
 	highlights: string[];
 	tech: string[];
@@ -29,32 +28,40 @@ export interface ProjectItem {
 
 export const profile = {
 	name: 'Bagas Satria Pambudi',
-	handle: '@bgst-p',
 	role: 'Web Developer · Privacy-First Browser Tools',
 	tagline:
 		'Building fast, client-side web apps that process files directly in your browser with zero server uploads.',
 	availability: 'Open to collaborate & freelance',
-	location: 'Indonesia',
-	email: 'bagassatriap3@gmail.com',
-	siteUrl: 'https://bgst-p.github.io/',
+	email: 'you@example.com', // TODO: pertahankan email asli kamu
+	siteUrl: 'https://bgst-p.github.io' // TODO: sesuaikan jika URL berbeda
 };
 
 export const socialLinks: readonly SocialLink[] = [
 	{
 		id: 'github',
 		label: 'GitHub',
+		subtitle: 'github.com/bgst-p',
 		href: 'https://github.com/bgst-p',
 		external: true
 	},
 	{
 		id: 'linkedin',
 		label: 'LinkedIn',
+		subtitle: 'linkedin.com/in/bagas-satria-pambudi',
 		href: 'https://www.linkedin.com/in/bagas-satria-pambudi/',
+		external: true
+	},
+	{
+		id: 'instagram',
+		label: 'Instagram',
+		subtitle: '@USERNAME_KAMU', // TODO: ganti dengan username Instagram kamu
+		href: 'https://www.instagram.com/USERNAME_KAMU/', // TODO: ganti dengan URL Instagram kamu
 		external: true
 	},
 	{
 		id: 'email',
 		label: 'Email',
+		subtitle: profile.email,
 		href: `mailto:${profile.email}`,
 		external: false
 	}
@@ -67,7 +74,6 @@ export const projects: readonly ProjectItem[] = [
 		shortTagline: 'Trim, compress MP4, convert WebM/GIF, and extract audio via FFmpeg.wasm',
 		category: 'tool',
 		badge: 'FFMPEG WASM',
-		accent: 'indigo',
 		description:
 			'Client-side video and audio converter powered by self-hosted FFmpeg.wasm with multi-threaded SharedArrayBuffer support (COOP/COEP) and automatic single-thread fallback.',
 		highlights: [
@@ -86,7 +92,6 @@ export const projects: readonly ProjectItem[] = [
 		shortTagline: 'AES-256-GCM file encryption with custom .zkenc format and encrypted metadata',
 		category: 'tool',
 		badge: 'WEB CRYPTO',
-		accent: 'emerald',
 		description:
 			'Local-only file encryptor built with the native Web Crypto API (AES-256-GCM and PBKDF2-SHA256), Web Workers, and fflate using a custom .zkenc format with encrypted metadata.',
 		highlights: [
@@ -105,7 +110,6 @@ export const projects: readonly ProjectItem[] = [
 		shortTagline: 'Merge, split, rotate, reorder PDF pages, and convert images to PDF',
 		category: 'tool',
 		badge: 'WEB WORKER',
-		accent: 'sky',
 		description:
 			'Client-side PDF and Image-to-PDF toolkit to merge, split, rotate, reorder pages, and convert images directly in the browser with zero server uploads.',
 		highlights: [
@@ -123,8 +127,7 @@ export const projects: readonly ProjectItem[] = [
 		title: 'Local Data Studio',
 		shortTagline: 'In-browser CSV, Excel, and SQLite workbench with SQL playground & charts',
 		category: 'tool',
-		badge: 'WASM',
-		accent: 'violet',
+		badge: 'DATA TOOL',
 		description:
 			'Privacy-first, in-browser CSV, Excel, and SQLite workbench featuring one-click data cleaning, an SQL playground, virtual table rendering, and instant charts.',
 		highlights: [
@@ -139,11 +142,10 @@ export const projects: readonly ProjectItem[] = [
 	},
 	{
 		id: 'webp-image-converter',
-		title: 'WebP Image Converter',
+		title: 'WebP Image Converter WASM',
 		shortTagline: 'Batch convert and resize images to WebP locally with WebAssembly',
 		category: 'tool',
 		badge: 'WASM',
-		accent: 'violet',
 		description:
 			'Fast, 100% client-side batch WebP image converter powered by WebAssembly and Web Workers. Convert, resize, and download images privately with zero server uploads.',
 		highlights: [
@@ -155,24 +157,5 @@ export const projects: readonly ProjectItem[] = [
 		liveUrl: 'https://webpimageconverterwasm.netlify.app/',
 		repoUrl: 'https://github.com/bgst-p/WebP-Image-Converter-WASM',
 		privacyNote: '100% local processing · Zero uploads'
-	},
-	{
-		id: 'msme-embun-lawu',
-		title: 'Depot Air Embun Lawu',
-		shortTagline: 'Business profile landing page for an MSME refillable water station in Solo',
-		category: 'client',
-		badge: 'CLIENT WORK',
-		accent: 'slate',
-		description:
-			'A business profile landing page for UMKM Depot Air Embun Lawu Solo, designed to expand digital marketing reach, showcase products and refill services, and help customers connect directly.',
-		highlights: [
-			'Clear business profile layout showcasing products and refill services',
-			'Built to expand digital visibility for a local MSME (UMKM) in Solo',
-			'Direct contact pathways making it easy for customers to reach the store'
-		],
-		tech: ['Landing Page', 'Business Profile', 'Responsive Web', 'ReactJS'],
-		liveUrl: 'https://embunlawu.netlify.app/',
-		repoUrl: 'https://github.com/bgst-p/MSME-EmbunLawu',
-		privacyNote: 'Live MSME website · Solo, Indonesia'
 	}
 ];

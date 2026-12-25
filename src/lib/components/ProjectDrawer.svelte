@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import type { ProjectAccent, ProjectItem } from '../data/profile';
+	import type { ProjectItem } from '../data/profile';
 
 	interface Props {
 		project: ProjectItem | null;
@@ -11,14 +11,13 @@
 	let { project, onclose }: Props = $props();
 	let closeBtnEl: HTMLButtonElement | undefined = $state();
 
-	const ACCENT_BADGE: Record<ProjectAccent, string> = {
-		indigo: 'bg-indigo-50 text-indigo-700 ring-indigo-600/20',
-		emerald: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-		sky: 'bg-sky-50 text-sky-700 ring-sky-600/20',
-		amber: 'bg-amber-50 text-amber-800 ring-amber-600/20',
-		violet: 'bg-violet-50 text-violet-700 ring-violet-600/20',
-		slate: 'bg-slate-100 text-slate-700 ring-slate-600/15'
-	};
+	function getHostname(url: string): string {
+		try {
+			return new URL(url).hostname.replace(/^www\./, '');
+		} catch {
+			return url;
+		}
+	}
 
 	$effect(() => {
 		if (!project) return;
@@ -74,9 +73,7 @@
 			<div class="flex items-start justify-between gap-3 px-6 pt-4 pb-3 sm:pt-6">
 				<div class="min-w-0">
 					<span
-						class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-wide ring-1 ring-inset {ACCENT_BADGE[
-							project.accent
-						]}"
+						class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-indigo-700 ring-1 ring-inset ring-indigo-600/20"
 					>
 						{project.badge}
 					</span>
@@ -86,6 +83,9 @@
 					>
 						{project.title}
 					</h2>
+					<p class="mt-0.5 truncate text-xs font-medium text-slate-400">
+						{getHostname(project.liveUrl)}
+					</p>
 				</div>
 
 				<button
@@ -93,7 +93,7 @@
 					type="button"
 					aria-label="Close dialog"
 					onclick={onclose}
-					class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+					class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -117,11 +117,7 @@
 				<p class="text-sm leading-relaxed text-slate-600">{project.description}</p>
 
 				<div class="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-200/80">
-					<span
-						class="h-1.5 w-1.5 rounded-full {project.category === 'tool'
-							? 'bg-emerald-500'
-							: 'bg-indigo-500'}"
-					></span>
+					<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
 					{project.privacyNote}
 				</div>
 
@@ -157,12 +153,12 @@
 
 			<!-- Footer actions -->
 			<div class="flex flex-wrap items-center gap-2.5 border-t border-slate-100 bg-slate-50/70 px-6 py-4">
-            <!-- eslint-disable svelte/no-navigation-without-resolve -->
+				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<a
 					href={project.liveUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+					class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
 				>
 					<span>Open Live App</span>
 					<svg
@@ -186,7 +182,7 @@
 					href={project.repoUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+					class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -203,6 +199,7 @@
 					</svg>
 					<span>Source</span>
 				</a>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			</div>
 		</div>
 	</div>
